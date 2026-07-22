@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jai Hejib</title>
+<style>
+  :root{
+    --navy-deep:#071B34;
+    --navy:#0E2C4E;
+    --blue-mid:#1B4B7A;
+    --teal:#2EC4B6;
+    --teal-dim:#1F9C90;
+    --paper:#F4F7FA;
+    --paper-dim:#E4EBF2;
+    --slate:#7E8DA3;
+    --ink:#0E1A2B;
+
+    --font-display:'Avenir Next','Century Gothic',Futura,'Segoe UI',sans-serif;
+    --font-body:'Helvetica Neue',Helvetica,Arial,'Segoe UI',sans-serif;
+    --font-mono:'Courier New',monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  a{color:inherit;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:radial-gradient(ellipse at 20% -10%, var(--blue-mid) 0%, var(--navy) 45%, var(--navy-deep) 100%);
+    color:var(--paper);
+    padding:0 6vw 90px;
+    overflow:hidden;
+  }
+
+  .hero-graphic{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    opacity:0.55;
+  }
+
+  .nav{
+    position:relative;
+    z-index:2;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:28px 0 0;
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--teal);
+  }
+
+  .nav .dot{color:var(--paper);opacity:0.5;}
+
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    gap:56px;
+    padding-top:70px;
+    flex-wrap:wrap;
+  }
+
+  .hero-text{flex:1 1 420px;min-width:280px;}
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:0.8rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin-bottom:18px;
+  }
+
+  .name{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(2.6rem,6vw,4.6rem);
+    line-height:1.02;
+    letter-spacing:-0.01em;
+    margin-bottom:18px;
+  }
+
+  .headline{
+    font-size:clamp(1.1rem,2.2vw,1.4rem);
+    max-width:560px;
+    color:#D6E3F0;
+    font-weight:300;
+  }
+
+  .hero-tags{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:32px;
+  }
+
+  .tag{
+    border:1px solid rgba(46,196,182,0.5);
+    color:var(--teal);
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:6px 14px;
+    border-radius:999px;
+  }
+
+  .photo-frame{
+    flex:0 0 auto;
+    width:200px;
+    height:200px;
+    border-radius:50%;
+    border:2px solid var(--teal);
+    padding:6px;
+    position:relative;
+  }
+
+  .photo-frame::after{
+    content:'';
+    position:absolute;
+    inset:-14px;
+    border-radius:50%;
+    border:1px dashed rgba(46,196,182,0.35);
+  }
+
+  .photo-inner{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    overflow:hidden;
+    background:linear-gradient(160deg,var(--blue-mid),var(--navy-deep));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .photo-inner img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
+  .photo-fallback{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:3rem;
+    color:var(--teal);
+    letter-spacing:0.02em;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{
+    padding:90px 6vw;
+    max-width:1100px;
+    margin:0 auto;
+  }
+
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    margin-bottom:40px;
+  }
+
+  .section-num{
+    font-family:var(--font-mono);
+    color:var(--teal-dim);
+    font-size:0.85rem;
+  }
+
+  .section-title{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(1.6rem,3vw,2.2rem);
+    color:var(--navy);
+  }
+
+  .section-title::after{
+    content:'';
+    display:block;
+    width:46px;
+    height:3px;
+    background:var(--teal);
+    margin-top:10px;
+  }
+
+  /* ABOUT */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:56px;
+    align-items:start;
+  }
+
+  .about-text p{
+    font-size:1.05rem;
+    color:#33455C;
+    margin-bottom:18px;
+    max-width:60ch;
+  }
+
+  .stat-card{
+    background:var(--navy);
+    color:var(--paper);
+    border-radius:14px;
+    padding:26px 24px;
+    margin-bottom:16px;
+  }
+
+  .stat-num{
+    font-family:var(--font-display);
+    font-size:2.2rem;
+    font-weight:700;
+    color:var(--teal);
+    line-height:1;
+  }
+
+  .stat-label{
+    font-size:0.85rem;
+    color:#B9C9DC;
+    margin-top:6px;
+  }
+
+  /* SKILLS - ledger style */
+  .skills-ledger{
+    border-top:1px solid var(--paper-dim);
+  }
+
+  .ledger-row{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:24px;
+    padding:22px 0;
+    border-bottom:1px solid var(--paper-dim);
+    align-items:baseline;
+  }
+
+  .ledger-cat{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--teal-dim);
+  }
+
+  .ledger-detail strong{
+    color:var(--navy);
+    font-weight:700;
+  }
+
+  .ledger-detail{
+    color:#33455C;
+  }
+
+  /* TIMELINE */
+  .timeline{
+    position:relative;
+    padding-left:32px;
+    border-left:2px solid var(--paper-dim);
+  }
+
+  .tl-item{
+    position:relative;
+    padding-bottom:38px;
+  }
+
+  .tl-item:last-child{padding-bottom:0;}
+
+  .tl-item::before{
+    content:'';
+    position:absolute;
+    left:-38px;
+    top:4px;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:var(--paper);
+    border:3px solid var(--teal);
+  }
+
+  .tl-year{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--teal-dim);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-bottom:4px;
+  }
+
+  .tl-title{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:1.15rem;
+    color:var(--navy);
+    margin-bottom:6px;
+  }
+
+  .tl-body{
+    color:#33455C;
+    max-width:65ch;
+  }
+
+  /* CONTACT / FOOTER */
+  .contact{
+    background:var(--navy-deep);
+    color:var(--paper);
+  }
+
+  .contact .section-title{color:var(--paper);}
+
+  .contact-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:30px;
+  }
+
+  .contact-lead{
+    max-width:46ch;
+    color:#C7D6E6;
+    font-size:1.05rem;
+  }
+
+  .contact-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--teal);
+    color:var(--navy-deep);
+    font-family:var(--font-mono);
+    font-weight:700;
+    font-size:0.9rem;
+    letter-spacing:0.04em;
+    padding:16px 26px;
+    border-radius:8px;
+    text-decoration:none;
+    transition:transform 0.15s ease, background 0.15s ease;
+  }
+
+  .contact-btn:hover{
+    background:#3FDCCB;
+    transform:translateY(-2px);
+  }
+
+  .footer-note{
+    text-align:center;
+    padding:26px 6vw 40px;
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    color:var(--slate);
+    background:var(--navy-deep);
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--teal);
+    outline-offset:3px;
+  }
+
+  @media(max-width:760px){
+    .about-grid{grid-template-columns:1fr;}
+    .ledger-row{grid-template-columns:1fr;gap:6px;}
+    .hero-inner{flex-direction:column-reverse;align-items:flex-start;}
+    .photo-frame{width:140px;height:140px;}
+    section{padding:64px 6vw;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="hero-graphic" viewBox="0 0 1200 700" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- pitch halfway line + center circle, doubling as a rising market line -->
+    <line x1="0" y1="430" x2="1200" y2="430" stroke="#2EC4B6" stroke-opacity="0.18" stroke-width="1.5"/>
+    <circle cx="600" cy="430" r="120" fill="none" stroke="#2EC4B6" stroke-opacity="0.16" stroke-width="1.5"/>
+    <circle cx="600" cy="430" r="4" fill="#2EC4B6" fill-opacity="0.4"/>
+    <polyline points="0,560 140,520 260,540 380,460 500,480 620,380 740,410 860,300 980,330 1100,200 1200,230"
+      fill="none" stroke="#2EC4B6" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#2EC4B6" fill-opacity="0.7">
+      <circle cx="0" cy="560" r="3"></circle>
+      <circle cx="260" cy="540" r="3"></circle>
+      <circle cx="500" cy="480" r="3"></circle>
+      <circle cx="740" cy="410" r="3"></circle>
+      <circle cx="980" cy="330" r="3"></circle>
+      <circle cx="1200" cy="230" r="4"></circle>
+    </g>
+  </svg>
+
+  <div class="nav">
+    <span>JAI HEJIB<span class="dot"> · </span>PORTFOLIO</span>
+    <span>CLASS OF 2027</span>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="eyebrow">Finance &amp; Data · Leadership · Soccer</div>
+      <h1 class="name">Jai Hejib</h1>
+      <p class="headline">Reading defenses and reading balance sheets — building toward a future in business, finance, and data, one game and one presentation at a time.</p>
+      <div class="hero-tags">
+        <span class="tag">FBLA</span>
+        <span class="tag">MLS Next</span>
+        <span class="tag">Data Science</span>
+        <span class="tag">Community Service</span>
+      </div>
+    </div>
+
+    <div class="photo-frame">
+      <div class="photo-inner">
+        <img src="photo.jpg" alt="Jai Hejib" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-fallback" style="display:none;">JH</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="section-head">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About Me</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm Jai — a soccer player, business enthusiast, and community organizer who's spent high school learning how leadership, numbers, and people all connect. I've played competitive soccer at the highest level for over a decade and served as club captain, but I'm just as invested in markets, financial systems, and understanding what makes people show up for each other.</p>
+      <p>Through FBLA, I've presented at the state level on topics ranging from supply and demand to building wealth through compound interest, and outside of school I volunteer with Sanskriti and various community service organizations because I believe real leadership means elevating the people around you, not just performing well yourself. I'm working toward a future in business and data science because I want to study how systems and decisions work, and then use that knowledge to create meaningful impact rather than just optimize outcomes on paper.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Years competing at the MLS Next level</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4x</div>
+        <div class="stat-label">State-level FBLA finalist / presenter, 8th–11th grade</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">85+</div>
+        <div class="stat-label">Community service hours logged (2024–2025)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Skills &amp; Strengths</h2>
+  </div>
+  <p style="color:#33455C;max-width:70ch;margin-bottom:36px;font-size:1.05rem;">My strengths sit at the intersection of numbers and people — I'm as comfortable breaking down a financial concept for a room of judges as I am reading a game and organizing a team around a plan.</p>
+  <div class="skills-ledger">
+    <div class="ledger-row">
+      <div class="ledger-cat">Financial Literacy</div>
+      <div class="ledger-detail">Building wealth strategies and presenting on <strong>compound interest</strong> and core economic principles like <strong>supply and demand</strong>.</div>
+    </div>
+    <div class="ledger-row">
+      <div class="ledger-cat">Public Speaking</div>
+      <div class="ledger-detail">State-level <strong>FBLA presentations</strong> delivered consistently since 8th grade.</div>
+    </div>
+    <div class="ledger-row">
+      <div class="ledger-cat">Data &amp; Computing</div>
+      <div class="ledger-detail">Coursework in <strong>AP Statistics</strong> and <strong>AP Computer Science Principles</strong>.</div>
+    </div>
+    <div class="ledger-row">
+      <div class="ledger-cat">Leadership</div>
+      <div class="ledger-detail">Two years as <strong>club soccer captain</strong>, plus a year as <strong>varsity captain</strong>, guiding teammates on and off the field.</div>
+    </div>
+    <div class="ledger-row">
+      <div class="ledger-cat">Athletics</div>
+      <div class="ledger-detail"><strong>Scholar athlete</strong> recognized by the Super Essex County Conference.</div>
+    </div>
+    <div class="ledger-row">
+      <div class="ledger-cat">Event Planning</div>
+      <div class="ledger-detail">Coordinating cultural events with <strong>Sanskriti</strong>, from setup to outreach.</div>
+    </div>
+    <div class="ledger-row">
+      <div class="ledger-cat">Writing</div>
+      <div class="ledger-detail"><strong>Policy analysis</strong> for a national competition, plus empathetic outreach communication for community service.</div>
+    </div>
+    <div class="ledger-row">
+      <div class="ledger-cat">Strategic Thinking</div>
+      <div class="ledger-detail">Tournament-level <strong>chess</strong> and competitive <strong>math</strong>.</div>
+    </div>
+    <div class="ledger-row">
+      <div class="ledger-cat">Organizing People</div>
+      <div class="ledger-detail">Recruiting and coordinating peers for <strong>volunteer initiatives</strong>.</div>
+    </div>
+    <div class="ledger-row">
+      <div class="ledger-cat">Discipline</div>
+      <div class="ledger-detail">Over a decade of training and competing at an <strong>elite level</strong> in soccer.</div>
+    </div>
+  </div>
+</section>
+
+<section id="background">
+  <div class="section-head">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Background &amp; Activities</h2>
+  </div>
+  <p style="color:#33455C;max-width:70ch;margin-bottom:36px;font-size:1.05rem;">From the field to the boardroom-style presentations of FBLA to volunteering in my community, the throughline in everything I do is showing up consistently and looking for ways to help the people around me succeed.</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">8th Grade – Present</div>
+      <div class="tl-title">FBLA (Future Business Leaders of America)</div>
+      <div class="tl-body">Member since 8th grade and a state-level finalist or presenter every year since — most recently presenting on building wealth through compound interest.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">10+ Years, Ongoing</div>
+      <div class="tl-title">Competitive Soccer</div>
+      <div class="tl-body">MLS Next player for over a decade, varsity since freshman year, club captain from 2022–2024, 2026 State Cup winner, and MLS Next 2 regional finalist with a trip to nationals in Salt Lake City.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2022 – Present</div>
+      <div class="tl-title">Sanskriti Volunteer</div>
+      <div class="tl-body">Helping run cultural events since 2022 — from event setup to brochure design to food sales at Diwali and Independence Day celebrations.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2024 – 2025</div>
+      <div class="tl-title">Community Service</div>
+      <div class="tl-body">Soup kitchens, hygiene kit drives, and MLK Day service events, totaling 85+ hours logged through Helper Helper (Bronze Certificate).</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2025</div>
+      <div class="tl-title">AI Teachers in Education — Policy Brief</div>
+      <div class="tl-body">Wrote a policy brief for the 2025 CAPI competition and was nominated for the Xerox Scholarship at the University of Rochester.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">Ongoing</div>
+      <div class="tl-title">Youth Soccer Coach</div>
+      <div class="tl-body">Coaching neighborhood and township players, passing on skills and a love of the game.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2026</div>
+      <div class="tl-title">Cornell Institute for China Economic Research (CICER)</div>
+      <div class="tl-body">Planning to attend this summer program to dig deeper into finance and global economics.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">Recognition</div>
+      <div class="tl-title">AP Scholar with Honor</div>
+      <div class="tl-body">Recognized for strong performance across multiple AP exams.</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" style="max-width:none;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-head">
+      <span class="section-num" style="color:#2EC4B6;">04</span>
+      <h2 class="section-title">Get In Touch</h2>
+    </div>
+    <div class="contact-inner">
+      <p class="contact-lead">Whether it's about finance, soccer, or a project we could work on together — I'd love to hear from you.</p>
+      <a class="contact-btn" href="mailto:jaihejib09@gmail.com">jaihejib09@gmail.com →</a>
+    </div>
+  </div>
+</section>
+
+<div class="footer-note">© 2026 JAI HEJIB · BUILT WITH PURPOSE</div>
+
+</body>
+</html>
